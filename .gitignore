@@ -1,0 +1,31 @@
+# Compilados de Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Carpetas de construcción (Build)
+bin/
+build/
+target/
+dist/
+nbdist/
+nbactions.xml
+nb-configuration.xml
+
+# Archivos específicos de NetBeans
+private/
+nbproject/private/
+.nb-gradle/
+
+# Archivos de configuración de IDEs (VS Code / IntelliJ / Eclipse)
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+.vscode/
+
+# Logs y archivos temporales
+*.log
+tmp/

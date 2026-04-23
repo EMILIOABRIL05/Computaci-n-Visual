@@ -430,20 +430,17 @@ public class Estudiantes extends javax.swing.JFrame {
 
     private void jbtnReporteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnReporteActionPerformed
 
-       try {
-        Conexion cc = new Conexion();
-        Connection cn = cc.conectar();
-        
-        JasperPrint imprimir = JasperFillManager.fillReport(
-            "src/Reportes/Prueba.jasper", 
-            null, 
-            cn
-        );
-        JasperViewer.viewReport(imprimir, false);
-        
-    } catch (JRException ex) {
-        JOptionPane.showMessageDialog(null, "Error: " + ex.getMessage());
-    }
+        try {
+            Conexion cc = new Conexion();
+            Connection cn = cc.conectar();
+            JasperReport reporte = JasperCompileManager.compileReport("src/Reportes/Prueba.jrxml");
+            JasperPrint imprimir = JasperFillManager.fillReport(reporte, null, cn);
+            JasperViewer visor = new JasperViewer(imprimir, false);
+            visor.setVisible(true);
+            visor.toFront();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, ex.toString());
+        }
 
     }//GEN-LAST:event_jbtnReporteActionPerformed
 
